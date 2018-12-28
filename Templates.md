@@ -1,3 +1,5 @@
+The dropdown on the post and page edit screen is populated from a json file that's sent to your WP install by running wordsby templates or wordsby preview. When your gatsby site is built, the pages have template data attached to them and the selected template is used to build each gatsby page.
+
 ## Template naming
 
 Templates are named in WP by replacing underscores and dashes from the filename with spaces.
