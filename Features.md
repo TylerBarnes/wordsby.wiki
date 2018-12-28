@@ -1,3 +1,4 @@
+- Wordsby Admin commits JSON and media files directly to your git repo (like netlify cms).
 - Instant previews from WP admin for all post types
 - Easy integration with WordPress forms, comments, and any other WP plugin.
 - WP permalink structure is used for Gatsby pathnames & links
