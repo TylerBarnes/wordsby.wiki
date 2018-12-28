@@ -1,0 +1,18 @@
+In wp-config.php, add any of the following applicable lines.
+```php
+// for Gitlab
+// https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html#doc-nav
+define('WORDLIFY_GITLAB_API_TOKEN', 'your-api-token'); 
+define('WORDLIFY_GITLAB_PROJECT_ID', 'your-project-id');
+
+// for Github
+// https://github.com/settings/tokens
+define('WORDLIFY_GITHUB_API_TOKEN', 'your-api-token'); 
+define('WORDLIFY_GITHUB_OWNER', 'your-github-username');
+define('WORDLIFY_GITHUB_REPO', 'your-repo-name');
+
+// for both
+define('WORDLIFY_GIT_HOST', 'github'); // or "gitlab"
+define('WORDLIFY_BRANCH', 'master'); // pick the main branch.
+```
+When you upload media files, they'll be commited to a temporary branch. Once you save a post or page, the branch will be automatically merged into your main branch. This prevents your CI pipeline from building your gatsby site every time you upload a media file.
