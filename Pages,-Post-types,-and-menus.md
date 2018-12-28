@@ -30,7 +30,19 @@ query BlogTemplate($post_type: String!) {
 }
 ```
 
+## Next / Prev posts
 
+All single pages receive pageContext containing the next / previous post. The data contains post type, pathname, page title, and wordpress ID.
+
+For next / prev posts links in a blog you can access this data and just check if the links are of the same post type of the current page to only show next / prev links within a post type.
+
+```jsx
+{
+  !!nextPost && nextPost.post_type === "case_study" && (
+    <Link to={nextPost.pathname}>{nextPost.post_title}</Link>
+  );
+}
+```
 
 
 ## Menus
