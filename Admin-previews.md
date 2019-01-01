@@ -1,5 +1,11 @@
+__Note:__ _Currently a cli tool needs to be installed to generate and send preview templates to your WP install._
+_Soon this method will be replaced with a 0 configuration alternative and wordsby cli will be deprecated. For now this is the only way to set up previews._
+
+
+First install Wordsby cli with `npm i -g wordsby` or `yarn global add wordsby`.
+
 Previews are generated and POST'd to your WP install by using wordsby cli.
-Run `wordsby preview` in your project to send up your preview build.
+Run `wordsby preview` in your project to send up your preview build. Refer to the [cli commands](https://github.com/TylerBarnes/wordsby/wiki/wordsby-cli) wiki page for more info on wordsby cli.
 
 Wordsby builds a separate version of your site to make previews possible.
 It loops through all your templates and builds a page for each, then zips the public folder and POST's it to your WP install. Each template is wrapped in a preview component which feeds live REST api data to your templates. Click "Preview" in WP admin to get a live preview.
