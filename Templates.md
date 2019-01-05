@@ -1,4 +1,4 @@
-The dropdown on the post and page edit screen is populated from a json file that's sent to your WP install by running wordsby templates or wordsby preview. When your gatsby site is built, the pages have template data attached to them and the selected template is used to build each gatsby page.
+The dropdown on the post and page edit screen is populated from a json file that WP gets from your git repo via API. This templates file is generated each time you run `gatsby develop` or `gatsby build`. This file lives at `/wordsby/data/templates.json` in your git repo. To sync your templates in WP, go to `development -> sync templates`. When your gatsby site is built, the page data has template data attached and the template that was selected in WP is used to build each gatsby page.
 
 ## Template naming
 
