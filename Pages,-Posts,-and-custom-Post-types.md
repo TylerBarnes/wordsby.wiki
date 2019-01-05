@@ -43,33 +43,3 @@ For next / prev posts links in a blog you can access this data and just check if
   );
 }
 ```
-
-
-## Menus
-
-The plugin `WP API Menus` is force installed with TGM plugin activator.
-You can call menus by their slug using the Wordsby component `<MenuItems />`
-
-```jsx
-import MenuItems from "../wordsby/MenuItems";
-```
-
-For simplicity you can use `<MenuItems slug="slug-name" />` to return a group of gatsby links wrapped in `<li>` tags.
-
-For more control use children as a function to get the menu items:
-
-```jsx
-<MenuItems slug="main-menu">
-  {items => {
-    return items.map(({ url, active, activeParent, title }) => (
-      <Link
-        key={url}
-        to={url}
-        className={active || activeParent ? "active" : ""}
-      >
-        {title}
-      </Link>
-    ));
-  }}
-</MenuItems>
-```
