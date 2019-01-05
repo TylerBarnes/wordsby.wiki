@@ -1,3 +1,5 @@
+Page/Post data lives at `/wordsby/data/collections.json` in your gatsby site. This file is updated via github or gitlab api every time you save a page or post. 
+
 ## Permalink / Path Structure
 
 Wordsby uses the WP permalink structure you've set up in your WP install. The base url is stripped from all links and the leftover pathname is used to create Gatsby pages. This means any regular WP internal links or menus will just work out of the box.
