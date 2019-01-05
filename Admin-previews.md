@@ -5,7 +5,7 @@ Clicking "Preview Changes" from the post/page edit screen now works!
 
 ### Wordsby Img
 
-You need to use Wordsby Img to make images show up in previews. Because the previews use live REST api data, they wont have any graphql magic. Wordsby Img checks the field you've passed in to see if it has a fluid or fixed gatsby-image query. If it does it adds the Gatsby Img component. If it doesn't, it passes through the field image URL of the hi-res image to an img tag wrapped in some markup/styles that emulate Gatsby Img.
+You need to use Wordsby Img to make images show up in previews. Because the previews use live REST api data, they wont have any graphql magic.
 
 ```jsx
 import { Img } from "wordsby-components";
@@ -33,7 +33,9 @@ image {
 <Img field={image} />
 ```
 
-## How it works
+Wordsby Img checks the field you've passed in to see if it has a fluid or fixed gatsby-image query. If it does it adds the Gatsby Img component. If it doesn't, it passes through the field image URL of the hi-res image to an img tag wrapped in some markup/styles that emulate Gatsby Img.
+
+## How previews work
 Wordsby builds a page on your site for every template at the path `/preview/[template_slug]`.
 These pages have a noindex metatag attached to them and they're removed from Gatsby's internal sitemap so they wont show up on google or in your sitemap.xml. If a user somehow ends up on one of these pages, they're redirected to the home page.
 
