@@ -1,16 +1,7 @@
-__Note:__ _Currently a cli tool needs to be installed to generate and send preview templates to your WP install._
-_Soon this method will be replaced with a 0 configuration alternative and wordsby cli will be deprecated. For now this is the only way to set up previews._
+To set up previews, go to `development -> gatsby` in WordPress and enter the public frontend URL for your site.
 
-
-First install Wordsby cli with `npm i -g wordsby` or `yarn global add wordsby`.
-
-Previews are generated and POST'd to your WP install by using wordsby cli.
-Run `wordsby preview` in your project to send up your preview build. Refer to the [cli commands](https://github.com/TylerBarnes/wordsby/wiki/wordsby-cli) wiki page for more info on wordsby cli.
-
-Wordsby builds a separate version of your site to make previews possible.
-It loops through all your templates and builds a page for each, then zips the public folder and POST's it to your WP install. Each template is wrapped in a preview component which feeds live REST api data to your templates. Click "Preview" in WP admin to get a live preview.
-
-Note that each template will just use the first page or post Wordsby finds during `gatsby build`. This means you have to be sure that missing data wont break your build but it will be obvious if it does.
+...That's all the steps!
+Clicking "Preview Changes" from the post/page edit screen now works!
 
 ### Wordsby Img
 
@@ -42,13 +33,20 @@ image {
 <Img field={image} />
 ```
 
+## How it works
+Wordsby builds a page on your site for every template at the path `/preview/[template_slug]`.
+These pages have a noindex metatag attached to them and they're removed from Gatsby's internal sitemap so they wont show up on google or in your sitemap.xml. If a user somehow ends up on one of these pages, they're redirected to the home page.
+
+When you click "Preview Changes", WordPress makes an internal REST api call to the post revision of your preview data, an iframe with the right preview template page is loaded up, and the REST api response is passed to the iframe using paypals `post-robot`.
+
+This is possible because unlike `gatsby-source-wordpress`, we have a single graphql endpoint that encompasses all of our posts and pages (`wordsbyCollections`). This is also what allows us to switch any page/post to any template without the site build failing.
+
 ## Debugging previews
 
 If you're having issues with your previews you can debug with the following steps.
 
 1. Add `define('DANGEROUS__WORDSBY_PUBLIC_PREVIEWS', true);` to your wp-config.php.
-2. Run `wordsby test` in your project.
-3. Open your WordPress site and click preview from the post you want to debug
-4. Backspace everything in the url from the forward slash after "/preview/" and replace it with `localhost:8000/`
-5. Check your console for debugging info
+2. Run `gatsby develop`
+3. Open your WordPress site and click preview from a page or post with the template you want to debug.
+4. The correct template will open at `localhost:8000/preview/...` and populate itself with preview data.
 6. Once you're finished, remove `define('DANGEROUS__WORDSBY_PUBLIC_PREVIEWS', true);` from your wp-config.php.
