@@ -7,6 +7,10 @@ Clicking "Preview Changes" from the post/page edit screen now works!
 
 You need to use Wordsby Img to make images show up in previews. Because the previews use live REST api data, they wont have any graphql magic.
 
+```bash
+yarn add wordsby-components
+```
+
 ```jsx
 import { Img } from "wordsby-components";
 ```
@@ -41,7 +45,19 @@ These pages have a noindex metatag attached to them and they're removed from Gat
 
 When you click "Preview Changes", WordPress makes an internal REST api call to the post revision of your preview data, an iframe with the right preview template page is loaded up, and the REST api response is passed to the iframe using paypals `post-robot`.
 
-This is possible because unlike `gatsby-source-wordpress`, we have a single graphql endpoint that encompasses all of our posts and pages (`wordsbyCollections`). This is also what allows us to switch any page/post to any template without the site build failing.
+This is possible because unlike `gatsby-source-wordpress`, we have a single graphql endpoint that encompasses all of our posts and pages (`wordsbyCollections`). This is also what allows us to switch any page/post to any template without the site build failing. Because of this, the only live preview data will come from that specific graphql query. Don't rename `wordsbyCollections` in your page query or you wont get any preview data.
+
+```graphql
+wordsbyCollections(ID: $id) { # good
+  ...
+}
+dontDoThis: wordsbyCollections(ID: $id) { # not good for previews
+  ...
+}
+thisIsFine: allWordsbyCollections(filter: {post_type: {eq: "post"}}) { # this is good
+  ... # you can't live preview this data anyway. Static data will still show from here
+}
+```
 
 ## Debugging previews
 
