@@ -31,3 +31,19 @@ Pass CSS to your iframe
   <PlaceholderComponent />
 </PsychicWindow>
 ```
+
+Scroll to the top of the iframe when the iframe navigates. Add an offset in case you have a fixed header.
+
+```jsx
+<PsychicWindow
+  scrollUp
+  scrollUpOffset={-200}
+>
+```
+
+If your iframe load is a little rough, you can delay showing it in ms
+```jsx
+<PsychicWindow
+  wait={200}
+>
+```
