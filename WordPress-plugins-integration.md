@@ -47,3 +47,20 @@ If your iframe load is a little rough, you can delay showing it in ms
   wait={200}
 >
 ```
+
+There are two callbacks, onLoad and onNavigate.
+onLoad is called when the iframe initially loads, onNavigate when the iframe navigates afterwards.
+The callback arguments are the iframe url and the iframe dom node.
+
+In the following example the iframe navigated to a blank thank you page and gatsby then redirects to a gatsby thank you page.
+
+```jsx
+onNavigate={({ url, iframe }) => {
+  if (url.includes('thank-you')) {
+    navigate('/thank-you')
+  }
+}}
+onLoad={({ url, iframe }) => {
+  console.log(url, iframe)
+}}
+```
