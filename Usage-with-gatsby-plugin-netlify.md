@@ -1,4 +1,4 @@
-If you're using Netlify and the plugin [`gatsby-plugin-netlify`](https://www.gatsbyjs.org/packages/gatsby-plugin-netlify/), previews will be broken due to security headers disallowing cross origin iframes. This is good but we still want to be able to preview out gatsby site (using an iframe) from WordPress. Configure your plugin in gatsby-config.js as follows:
+If you're using Netlify and the plugin [`gatsby-plugin-netlify`](https://www.gatsbyjs.org/packages/gatsby-plugin-netlify/), previews will be broken due to security headers disallowing cross origin iframes. This is good but we still want to be able to preview our gatsby site (using an iframe) from WordPress. Configure your plugin in gatsby-config.js as follows:
 
 ```javascript
     {
