@@ -68,3 +68,23 @@ If you're having issues with your previews you can debug with the following step
 3. Open your WordPress site and click preview from a page or post with the template you want to debug.
 4. The correct template will open at `localhost:8000/preview/...` and populate itself with preview data.
 6. Once you're finished, remove `define('DANGEROUS__WORDSBY_PUBLIC_PREVIEWS', true);` from your wp-config.php.
+
+## Usage with gatsby-plugin-netlify
+
+If you're using Netlify and the plugin [`gatsby-plugin-netlify`](https://www.gatsbyjs.org/packages/gatsby-plugin-netlify/), previews will be broken due to security headers disallowing cross origin iframes. This is good but we still want to be able to preview our gatsby site (using an iframe) from WordPress. Configure your plugin in gatsby-config.js as follows:
+
+```javascript
+    {
+      resolve: 'gatsby-plugin-netlify',
+      options: {
+        headers: {
+          '/*': [
+            'X-Frame-Options: allow-from https://admin.your-admin-url.com',
+            `X-XSS-Protection: 1; mode=block`,
+            `X-Content-Type-Options: nosniff`,
+          ],
+        },
+        mergeSecurityHeaders: false,
+      },
+    },
+``` 
