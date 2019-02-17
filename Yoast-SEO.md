@@ -1,3 +1,5 @@
+__NOTE:__ It appears Yoast data isn't server side rendering currently. There will be a fix for this shortly.
+
 Before adding Yoast, you need to first [connect your WP install to your gatsby repo](https://github.com/TylerBarnes/wordsby/wiki/Github---Gitlab-integration-setup).
 
 To enable Yoast support: 
