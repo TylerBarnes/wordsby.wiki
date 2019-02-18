@@ -78,16 +78,16 @@ If you're using Netlify and the plugin [`gatsby-plugin-netlify`](https://www.gat
 
 ```javascript
     {
-      resolve: 'gatsby-plugin-netlify',
+      resolve: "gatsby-plugin-netlify",
       options: {
         headers: {
-          '/*': [
-            'X-Frame-Options: allow-from https://admin.your-admin-url.com',
+          "/*": [
+            // these headers are default except x-frame-options is omitted to allow previewing the site via iframe
             `X-XSS-Protection: 1; mode=block`,
-            `X-Content-Type-Options: nosniff`,
-          ],
+            `X-Content-Type-Options: nosniff`
+          ]
         },
-        mergeSecurityHeaders: false,
-      },
+        mergeSecurityHeaders: false
+      }
     },
 ``` 
