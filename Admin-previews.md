@@ -59,6 +59,9 @@ thisIsFine: allWordsbyCollections(filter: {post_type: {eq: "post"}}) { # this is
 }
 ```
 
+## Using persistent layouts with previews
+Previews work by using `React.cloneElement()` to manipulate the page props that are passed down. Sometimes if a layout is wrapped around your page in between preview and your page, previews will stop working. The solution is to make sure your layout plugin is added after `gatsby-plugin-wordsby` in your `gatsby-config.js` file.
+
 ## Debugging previews
 
 If you're having issues with your previews you can debug with the following steps.
