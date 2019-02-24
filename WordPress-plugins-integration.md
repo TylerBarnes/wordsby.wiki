@@ -65,6 +65,9 @@ onLoad={({ url, iframe }) => {
 }}
 ```
 
+# Browser support
+PsychicWindow's been tested in IE11, Edge, Chrome, Firefox, Safari, and Opera on macos and windows 10. If you need support for other browsers and see any bugs in them, please open an issue and I'll check it out and add a fix.
+
 # Considerations
 Your form should only redirect to other psychic-window pages. Nowhere else.
 I would recommend just using an ajax form or redirecting to a blank /psychic-window/thank-you page and then redirecting in gatsby when that page is visited.
