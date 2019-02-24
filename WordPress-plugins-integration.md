@@ -1,11 +1,25 @@
-Because transitioning from WP to Gatsby means you lose out on some of the good / easy parts of WP, Wordsby includes a component (PsychicWindow) for displaying iframes of WP content using [`post-robot`](https://github.com/krakenjs/post-robot) by PayPal.
+## Overview
+Because transitioning from WP to Gatsby means you lose out on some of the good / easy parts of WP, Wordsby includes the PsychicWindow component for displaying WP content using [`post-robot`](https://github.com/krakenjs/post-robot) by PayPal.
 
-Our `<PyschicWindow />` component sends CSS to the iframe via `post-robot` and it receives the full height of the iframe contents back. Because we have the exact height of the iframe, there are no scrollbars and the form, comments section, or other plugin bit blends seamlessly with your Gatsby site.
+## How it works
+
+Our `<PyschicWindow />` component sends CSS to an iframe of our WP content via `post-robot` and it receives the full height of the iframe contents back. Because we have the exact height of the iframe, there are no scrollbars and the form, comments section, or other plugin bit blends seamlessly with your Gatsby site.
 Children of this component are for displaying a placeholder while the iframe loads.
 
+## Setup
+
+```bash
+yarn add wordsby-components
+```
+
+Make sure you have wordsby-admin installed and activated in WP.
+
+Then:
 1. Go to `Development->Psychic Window` in the WP admin area.
 2. Create a post using some kind of form or other shortcode
 3. Copy the url to your PsychicWindow and use it in your Gatsby project
+
+## React usage
 
 ```jsx
 import { PsychicWindow } from "wordsby-components";
@@ -17,6 +31,7 @@ import { PsychicWindow } from "wordsby-components";
 </PsychicWindow>
 ```
 
+## CSS
 Pass CSS to your iframe
 
 ```jsx
@@ -32,7 +47,9 @@ Pass CSS to your iframe
 </PsychicWindow>
 ```
 
-Scroll to the top of the iframe when the iframe navigates. Add an offset in case you have a fixed header.
+## Scroll management for long forms
+You can have PsychicWindow scroll to the top of the iframe when the iframe navigates. 
+Optionally add a pixel offset in case you have a fixed header.
 
 ```jsx
 <PsychicWindow
@@ -41,13 +58,16 @@ Scroll to the top of the iframe when the iframe navigates. Add an offset in case
 >
 ```
 
-If your iframe load is a little rough, you can delay showing it in ms
+## Delay unveiling
+
+If your iframe load is a little rough, for ex if you're loading a font inside your iframe, you can delay showing it in ms after it's initially loaded.
 ```jsx
 <PsychicWindow
   wait={200}
 >
 ```
 
+## Callbacks
 There are two callbacks, onLoad and onNavigate.
 onLoad is called when the iframe initially loads, onNavigate when the iframe navigates afterwards.
 The callback arguments are the iframe url and the iframe dom node.
