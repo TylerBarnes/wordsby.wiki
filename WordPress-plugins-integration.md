@@ -66,7 +66,7 @@ onLoad={({ url, iframe }) => {
 ```
 
 # Browser support
-PsychicWindow's been tested in IE11, Edge, Chrome, Firefox, Safari, and Opera on macos and windows 10. If you need support for other browsers and see any bugs in them, please open an issue and I'll check it out and add a fix.
+PsychicWindow's been tested in IE11, Edge, Chrome, Firefox, Safari, and Opera on macos and windows 10. If you need support for other browsers and see any bugs in them, please open an issue and I'll check it out and add a fix. I won't support anything before the latest IE11 though..
 
 # Considerations
 Your form should only redirect to other psychic-window pages. Nowhere else.
