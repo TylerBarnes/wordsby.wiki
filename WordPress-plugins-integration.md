@@ -64,3 +64,10 @@ onLoad={({ url, iframe }) => {
   console.log(url, iframe)
 }}
 ```
+
+# Considerations
+Your form should only redirect to other psychic-window pages. Nowhere else.
+I would recommend just using an ajax form or redirecting to a blank /psychic-window/thank-you page and then redirecting in gatsby when that page is visited.
+PsychicWindow should work well in most cases but for advanced multipage forms you may run into issues.
+
+Go to https://www.thedeckingsuperstore.com/request-a-quote/ for a live demo.
