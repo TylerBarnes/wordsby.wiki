@@ -18,6 +18,11 @@ Then:
 1. Go to `Development->Psychic Window` in the WP admin area.
 2. Create a post using some kind of form or other shortcode
 3. Copy the url to your PsychicWindow and use it in your Gatsby project
+4. Go to `Development->Gatsby` in the WP admin area.
+5. Add your frontend url.
+
+PsychicWindow only allows connections from your frontend url. This means that it wont work properly on localhost during development. To make it work, add `define('DANGEROUS__PSYCHIC_WINDOW_DEBUG', true);` to your `wp-config.php` during development.
+
 
 ## React usage
 
